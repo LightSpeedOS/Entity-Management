@@ -22,6 +22,6 @@ std::pair<int, int> damageEntity(Entity* target, int dmg);
 
 void applyDamage(Entity* target, int dmg);
 
-std::pair <int, int> healEntity(Entity* target, int healAmount)
+std::pair <int, int> healEntity(Entity* target, int healAmount);
 
 void applyHealth(Entity* target, int healAmount);
