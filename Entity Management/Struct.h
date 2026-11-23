@@ -21,8 +21,8 @@ struct Vec2
 
 enum class Team
 {
-	Cops,     // 0
-	Criminals // 1
+	Cops = 1,    // 1
+	Criminals   // 2
 };
 
 class Entity
@@ -48,6 +48,9 @@ public:
 	std::pair<int, int> damageEntity(Entity& target, int dmg)
 	{
 		target.health -= dmg;
+
+		if (target.health < 0) target.health = 0;
+
 		return { target.health, dmg };
 	}
 

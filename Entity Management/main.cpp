@@ -32,7 +32,7 @@ auto main() -> int
 			break;
 
 		case FindOpt:
-
+			findEntity(entities);
 			break;
 
 		case TargetOpt:
@@ -53,7 +53,7 @@ auto main() -> int
 
 		case Exit:
 
-			break;
+			return 0;
 		}
 	}
 
