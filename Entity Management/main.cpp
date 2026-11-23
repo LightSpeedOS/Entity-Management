@@ -36,15 +36,15 @@ auto main() -> int
 			break;
 
 		case TargetOpt:
-
+			currentTarget = findTarget(entities);
 			break;
 
 		case DamageOpt:
-
+			applyDamage(currentTarget, returnNumber(5, 100));
 			break;
 
 		case HealOpt:
-
+			applyHealth(currentTarget, returnNumber(1, 100));
 			break;
 
 		case DeleteOpt:
@@ -52,7 +52,6 @@ auto main() -> int
 			break;
 
 		case Exit:
-
 			return 0;
 		}
 	}

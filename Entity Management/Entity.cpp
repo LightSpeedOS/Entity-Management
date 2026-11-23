@@ -170,4 +170,76 @@ Entity* findTarget(vector<Entity>& entities)
 	}
 
 	const int random = returnNumber(0, entities.size() - 1);	
+
+	target = &entities[random];
+	
+	cout << "Target Selected: " << target->getName() << " | Health: " << target->getHealth() << " | ID: " << target->getID() << endl;
+	getKey();
+	return target;
+}
+
+std::pair<int, int> damageEntity(Entity* target, int dmg)
+{
+	if (target == nullptr)
+		return { 0, 0 };
+
+	int health = target->getHealth();
+	const int oldHealth = health;
+
+	health -= dmg;
+
+	if (health < 0) health = 0;
+
+	target->setHealth(health);
+
+	const int actualDamage = oldHealth - health;
+
+	return { health, actualDamage };
+}
+
+void applyDamage(Entity* target, int dmg)
+{
+	clear();
+
+	auto [health, damage] = damageEntity(target, dmg);
+
+	if (target == nullptr)
+	{
+		cout << "[!] Currently No Target" << endl;
+		return;
+	}
+
+	cout << target->getName() << "'s Health: " << (health + damage) << " -> " << health << " (" << red << "-" << damage << reset << ")" << endl;
+	getKey();
+}
+
+std::pair <int, int> healEntity(Entity* target, int healAmount)
+{
+	
+	if (target == nullptr)
+		return { 0, 0 };
+
+	int health = target->getHealth();
+	const int healthSnapshot = health;
+
+	health += healAmount;
+
+	if (health > 100) health = 100;
+
+	target->setHealth(health);
+
+	return { health, healthSnapshot };
+}
+
+void applyHealth(Entity* target, int healAmount)
+{
+	if (target == nullptr)
+	{
+		cout << "[!] Currently No Target" << endl;
+		return;
+	}
+
+	auto [health, healthSnapshot] = healEntity(target, healAmount);
+
+	cout << target->getName() << "'s Health: " << healthSnapshot << " -> " << health << " (" << green << "+" << (health - healthSnapshot) << reset << ")" << endl;
 }

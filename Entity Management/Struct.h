@@ -45,15 +45,6 @@ public:
 		position.y = posY;
 	}
 
-	std::pair<int, int> damageEntity(Entity& target, int dmg)
-	{
-		target.health -= dmg;
-
-		if (target.health < 0) target.health = 0;
-
-		return { target.health, dmg };
-	}
-
 	std::string getName() const
 	{
 		return name;
@@ -62,6 +53,11 @@ public:
 	int getHealth() const
 	{
 		return health;
+	}
+
+	void setHealth(int h)
+	{
+		health = h;
 	}
 
 	int getID() const
@@ -84,6 +80,4 @@ public:
 	{
 		return position.y;
 	}
-
-	
 };
