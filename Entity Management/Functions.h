@@ -9,9 +9,9 @@ int returnNumber(int min, int max);
 
 string returnBotName(); // for bot spawn
 
-void printTargetInfo(Entity* currentTarget);
+void printTargetInfo(const Entity* currentTarget);
 
-void printMenu(Entity* currentTarget);
+void printMenu(const Entity* currentTarget);
 
 void printTeam(const Entity& e);
 

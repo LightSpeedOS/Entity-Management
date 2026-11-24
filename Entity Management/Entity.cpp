@@ -142,6 +142,7 @@ void findEntity(const vector<Entity>& entities)
 			if (ID == e.getID())
 			{
 				found = &e;
+				break;
 			}
 		}
 
@@ -266,7 +267,7 @@ void deleteTarget(Entity*& target, vector<Entity>& entities)
 		return;
 	}
 
-	int index = 0;
+	int index = -1;
 	const string name = target->getName();
 
 		for (int i = 0; i < entities.size(); i++)
@@ -274,7 +275,15 @@ void deleteTarget(Entity*& target, vector<Entity>& entities)
 			if (target == &entities[i])
 			{
 				index = i;
+				break;
 			}
+		}
+
+		if (index == -1)
+		{
+			cout << "[!] Entity Not Found" << endl;
+			pause();
+			return;
 		}
 
 		entities.erase(entities.begin() + index);

@@ -22,11 +22,9 @@ int returnNumber(int min, int max)
 
 string returnBotName()
 {
-	if (availableNames.size() == 0)
+
+	if (availableNames.empty())
 	{
-		clear();
-		cout << "[!] Maximum Bots Has Been Reached" << endl;
-		pause();
 		return "";
 	}
 
@@ -38,14 +36,14 @@ string returnBotName()
 	return name;
 }
 
-void printTargetInfo(Entity* currentTarget)
+void printTargetInfo(const Entity* currentTarget)
 {
 	cout << "Current Target: " << currentTarget->getName()
 		<< " (" << ((currentTarget->getHealth() >= 50 ? green : red)) << currentTarget->getHealth() << reset
 		<< ")" << " | ID: " << currentTarget->getID() << endl;
 }
 
-void printMenu(Entity* currentTarget)
+void printMenu(const Entity* currentTarget)
 {
 	clear();
 

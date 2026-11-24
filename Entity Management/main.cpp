@@ -6,6 +6,8 @@
 auto main() -> int
 {
 	vector<Entity> entities;
+	entities.reserve(10);
+
 	Entity* currentTarget = nullptr;
 
 	while (true)
@@ -53,6 +55,10 @@ auto main() -> int
 
 		case Exit:
 			return 0;
+
+		default:
+			invalid();
+			break;
 		}
 	}
 
