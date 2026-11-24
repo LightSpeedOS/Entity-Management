@@ -13,3 +13,15 @@ int identityCheck(const vector<Entity>& entities);
 void setUpEntity(vector<Entity>& entities);
 
 void listEntities(const vector<Entity>& entities);
+
+void findEntity(vector<Entity>& entities);
+
+Entity* findTarget(vector<Entity>& entities);
+
+std::pair<int, int> damageEntity(Entity* target, int dmg);
+
+void applyDamage(Entity* target, int dmg);
+
+std::pair <int, int> healEntity(Entity* target, int healAmount);
+
+void applyHealth(Entity* target, int healAmount);

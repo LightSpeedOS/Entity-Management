@@ -25,30 +25,51 @@ Team teamCount(const vector<Entity>& entities)
 
 int identityCheck(const vector<Entity>& entities)
 {
+	int ID;
+	bool isDupe;
 
-	int ID = returnNumber(100, 999);
-
-	for (const Entity& e : entities)
+	do
 	{
-		while (e.getID() == ID)
+		ID = returnNumber(100, 999);
+		isDupe = false;
+
+		for (const Entity& e : entities)
 		{
-			ID = returnNumber(100, 999);
+			if (ID == e.getID())
+			{
+				isDupe = true;
+				break;
+			}
 		}
-	}
+
+	} while (isDupe);
 
 	return ID;
 }
 
 void setUpEntity(vector<Entity>& entities)
 {
-	auto name = returnBotName();
-	int health = returnNumber(1, 100);
-	int ID = identityCheck(entities);
-	Team team = teamCount(entities);
-	float posX = static_cast<float>(returnNumber(200, 2500));
-	float posY = static_cast<float>(returnNumber(1000, 1200));
+	clear();
+
+	const string name = returnBotName();
+	const int health = returnNumber(1, 100);
+	const int ID = identityCheck(entities);
+	const Team team = teamCount(entities);
+	const float posX = static_cast<float>(returnNumber(200, 2500));
+	const float posY = static_cast<float>(returnNumber(1000, 1200));
+
+	if (name.empty())
+	{
+		cout << "[!] Maximum Players Have Been Reached" << endl;
+		pause();
+		return;
+	}
 
 	entities.emplace_back(name, health, ID, team, posX, posY);
+
+	cout << "[+] Successfully Spawned " << name << "!" << endl;
+
+	getKey();
 }
 
 void listEntities(const vector<Entity>& entities)
@@ -74,13 +95,151 @@ void listEntities(const vector<Entity>& entities)
 	for (const Entity& e : entities)
 	{
 		cout << left << setw(18) << e.getName();
-		cout << (e.getHealth() > 50 ? green : red) << setw(10) << e.getHealth();
+
+		cout << ((e.getHealth() >= 50) ? green : red)
+			<< setw(10) << e.getHealth() << reset;
+
 		cout << setw(10) << e.getID();
-		cout << setw(15); printTeam(e);
+
+		cout << setw(15)
+			<< (e.getTeam() == Team::Cops ? "Cops" : "Criminals");
+
 		cout << setw(10) << e.getPosX();
-		cout << setw(10) << e.getPosY()
-			<< endl;
-		cout << "-----------------------" << endl;
+		cout << setw(10) << e.getPosY() << endl;
+
+		cout << "-------------------------------------------------------------------" << endl;
 	}
+
 	getKey();
+}
+
+void findEntity(const vector<Entity>& entities)
+{
+	clear();
+
+	if (entities.empty())
+	{
+		cout << "[!] Currently No Players" << endl;
+		return;
+	}
+
+	while (true)
+	{
+		const Entity* found = nullptr;
+		int ID;
+
+		cout << "ID: ";
+		cin >> ID;
+
+		if (input())
+		{
+			continue;
+		}
+
+		for (const Entity& e : entities)
+		{
+			if (ID == e.getID())
+			{
+				found = &e;
+			}
+		}
+
+		if (found == nullptr)
+		{
+			cout << "[!] Entity Not Found" << endl;
+			pause();
+			return;
+		}
+		else
+		{
+			cout << "Found: " << found->getName() << " | ID: " << found->getID() << endl;
+			getKey();
+			return;
+		}
+	}
+}
+
+Entity* findTarget(vector<Entity>& entities)
+{
+	Entity* target = nullptr;
+
+	if (entities.empty())
+	{
+		cout << "[!] Currently No Players" << endl;
+		return nullptr;
+	}
+
+	const int random = returnNumber(0, entities.size() - 1);	
+
+	target = &entities[random];
+	
+	cout << "Target Selected: " << target->getName() << " | Health: " << target->getHealth() << " | ID: " << target->getID() << endl;
+	getKey();
+	return target;
+}
+
+std::pair<int, int> damageEntity(Entity* target, int dmg)
+{
+	if (target == nullptr)
+		return { 0, 0 };
+
+	int health = target->getHealth();
+	const int oldHealth = health;
+
+	health -= dmg;
+
+	if (health < 0) health = 0;
+
+	target->setHealth(health);
+
+	const int actualDamage = oldHealth - health;
+
+	return { health, actualDamage };
+}
+
+void applyDamage(Entity* target, int dmg)
+{
+	clear();
+
+	auto [health, damage] = damageEntity(target, dmg);
+
+	if (target == nullptr)
+	{
+		cout << "[!] Currently No Target" << endl;
+		return;
+	}
+
+	cout << target->getName() << "'s Health: " << (health + damage) << " -> " << health << " (" << red << "-" << damage << reset << ")" << endl;
+	getKey();
+}
+
+std::pair <int, int> healEntity(Entity* target, int healAmount)
+{
+	
+	if (target == nullptr)
+		return { 0, 0 };
+
+	int health = target->getHealth();
+	const int healthSnapshot = health;
+
+	health += healAmount;
+
+	if (health > 100) health = 100;
+
+	target->setHealth(health);
+
+	return { health, healthSnapshot };
+}
+
+void applyHealth(Entity* target, int healAmount)
+{
+	if (target == nullptr)
+	{
+		cout << "[!] Currently No Target" << endl;
+		return;
+	}
+
+	auto [health, healthSnapshot] = healEntity(target, healAmount);
+
+	cout << target->getName() << "'s Health: " << healthSnapshot << " -> " << health << " (" << green << "+" << (health - healthSnapshot) << reset << ")" << endl;
 }

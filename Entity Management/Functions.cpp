@@ -59,8 +59,6 @@ void printMenu(Entity* currentTarget)
 	cout << "[7] Delete Target" << endl;
 	cout << "[8] Exit" << endl;
 	space();
-	cout << "Select: ";
-
 }
 
 void printTeam(const Entity& e)
