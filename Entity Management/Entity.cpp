@@ -120,6 +120,7 @@ void findEntity(const vector<Entity>& entities)
 	if (entities.empty())
 	{
 		cout << "[!] Currently No Players" << endl;
+		pause();
 		return;
 	}
 
@@ -152,6 +153,7 @@ void findEntity(const vector<Entity>& entities)
 		}
 		else
 		{
+			space();
 			cout << "Found: " << found->getName() << " | ID: " << found->getID() << endl;
 			getKey();
 			return;
@@ -161,11 +163,14 @@ void findEntity(const vector<Entity>& entities)
 
 Entity* findTarget(vector<Entity>& entities)
 {
+	clear();
+
 	Entity* target = nullptr;
 
 	if (entities.empty())
 	{
 		cout << "[!] Currently No Players" << endl;
+		pause();
 		return nullptr;
 	}
 
@@ -173,7 +178,7 @@ Entity* findTarget(vector<Entity>& entities)
 
 	target = &entities[random];
 	
-	cout << "Target Selected: " << target->getName() << " | Health: " << target->getHealth() << " | ID: " << target->getID() << endl;
+	cout << "[+] Target Selected: " << target->getName() << " | Health: " << target->getHealth() << " | ID: " << target->getID() << endl;
 	getKey();
 	return target;
 }
@@ -206,6 +211,7 @@ void applyDamage(Entity* target, int dmg)
 	if (target == nullptr)
 	{
 		cout << "[!] Currently No Target" << endl;
+		pause();
 		return;
 	}
 
@@ -233,13 +239,50 @@ std::pair <int, int> healEntity(Entity* target, int healAmount)
 
 void applyHealth(Entity* target, int healAmount)
 {
+	clear();
+
 	if (target == nullptr)
 	{
 		cout << "[!] Currently No Target" << endl;
+		pause();
 		return;
 	}
 
 	auto [health, healthSnapshot] = healEntity(target, healAmount);
 
 	cout << target->getName() << "'s Health: " << healthSnapshot << " -> " << health << " (" << green << "+" << (health - healthSnapshot) << reset << ")" << endl;
+	getKey();
+}
+
+
+void deleteTarget(Entity*& target, vector<Entity>& entities)
+{
+	clear();
+
+	if (target == nullptr)
+	{
+		cout << "[!] Currently No Target" << endl;
+		pause();
+		return;
+	}
+
+	int index = 0;
+	const string name = target->getName();
+
+		for (int i = 0; i < entities.size(); i++)
+		{
+			if (target == &entities[i])
+			{
+				index = i;
+			}
+		}
+
+		entities.erase(entities.begin() + index);
+
+		target = nullptr;
+
+		recycleName(name);
+
+		cout << "[+] Successfully Removed Target: " << name << endl;
+		getKey();
 }

@@ -48,7 +48,7 @@ auto main() -> int
 			break;
 
 		case DeleteOpt:
-
+			deleteTarget(currentTarget, entities);
 			break;
 
 		case Exit:

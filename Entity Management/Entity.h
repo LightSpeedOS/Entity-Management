@@ -14,7 +14,7 @@ void setUpEntity(vector<Entity>& entities);
 
 void listEntities(const vector<Entity>& entities);
 
-void findEntity(vector<Entity>& entities);
+void findEntity(const vector<Entity>& entities);
 
 Entity* findTarget(vector<Entity>& entities);
 
@@ -25,3 +25,5 @@ void applyDamage(Entity* target, int dmg);
 std::pair <int, int> healEntity(Entity* target, int healAmount);
 
 void applyHealth(Entity* target, int healAmount);
+
+void deleteTarget(Entity*& e, vector<Entity>& entities);

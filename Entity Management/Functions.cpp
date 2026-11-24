@@ -1,16 +1,6 @@
 #include "Functions.h"
 
-int returnNumber(int min, int max) 
-{
-	random_device rd;
-	mt19937 gen(rd());
-	uniform_int_distribution<> dis(min, max);
-	return dis(gen);
-}
-
-string returnBotName()
-{
-	static vector<string> availableNames = { 
+static vector<string> availableNames = {
 		"Olivia",
 		"Noah",
 		"Luca",
@@ -22,6 +12,16 @@ string returnBotName()
 		"Freddie",
 		"Poppy" };
 
+int returnNumber(int min, int max) 
+{
+	random_device rd;
+	mt19937 gen(rd());
+	uniform_int_distribution<> dis(min, max);
+	return dis(gen);
+}
+
+string returnBotName()
+{
 	if (availableNames.size() == 0)
 	{
 		clear();
@@ -38,6 +38,13 @@ string returnBotName()
 	return name;
 }
 
+void printTargetInfo(Entity* currentTarget)
+{
+	cout << "Current Target: " << currentTarget->getName()
+		<< " (" << ((currentTarget->getHealth() >= 50 ? green : red)) << currentTarget->getHealth() << reset
+		<< ")" << " | ID: " << currentTarget->getID() << endl;
+}
+
 void printMenu(Entity* currentTarget)
 {
 	clear();
@@ -46,7 +53,8 @@ void printMenu(Entity* currentTarget)
 	space();
 
 	if (currentTarget != nullptr)
-		cout << "Current Target: " << currentTarget->getName() << endl;
+		printTargetInfo(currentTarget);
+
 	else cout << "Current Target: None" << endl;
 	space();
 
@@ -73,4 +81,9 @@ void printTeam(const Entity& e)
 		cout << "Criminals";
 		break;
 	}
+}
+
+void recycleName(const string& name)
+{
+	availableNames.push_back(name);
 }
